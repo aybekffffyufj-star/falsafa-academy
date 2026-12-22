@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falsafa Akademiyasi</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:white;
+ font-family:Arial,sans-serif;
+ background:#050615;
+ overflow-x:hidden;
+}
+#space{
+ position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 20% 15%,#452077 0%,transparent 45%),
+ radial-gradient(ellipse at 90% 65%,#103d68 0%,transparent 45%),
+ #050615;
+}
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.3)}
+}
+main{
+ max-width:650px;
+ margin:auto;
+ padding:24px 18px;
+}
+.hidden{display:none!important}
+.hero{
+ text-align:center;
+ padding:55px 10px 25px;
+}
+.orb{
+ width:125px;height:125px;
+ border-radius:50%;
+ margin:0 auto 28px;
+ display:grid;place-items:center;
+ font-size:64px;
+ background:radial-gradient(circle at 35% 25%,#bd8aff,#5630a2 45%,#16143f);
+ box-shadow:0 0 25px #965bff88,0 0 70px #643bca66;
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+.small{
+ color:#c2a5ff;
+ font-size:11px;
+ letter-spacing:4px;
+ font-weight:bold;
+}
+h1{
+ font-size:32px;
+ line-height:1.15;
+ background:linear-gradient(90deg,#fff,#c8adff,#7bdfff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+p{color:#c6c6df;line-height:1.6}
+button{
+ font-family:inherit;
+ color:white;
+ cursor:pointer;
+}
+.start{
+ width:100%;
+ padding:18px;
+ border:1px solid #bd9bff;
+ border-radius:20px;
+ font-size:19px;
+ font-weight:bold;
+ background:linear-gradient(110deg,#7135d5,#2753bd);
+ box-shadow:0 0 25px #7135d555;
+ margin-top:20px;
+}
+.banner{
+ border-radius:24px;
+ padding:25px 18px;
+ background:linear-gradient(125deg,#40236b,#151b43);
+ border:1px solid #8b6acb;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:20px;
+}
+.banner:after{
+ content:"✧";
+ position:absolute;right:15px;top:0;
+ font-size:90px;color:#ffffff15;
+}
+.banner h2{margin:8px 0;font-size:26px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.tile{
+ min-height:125px;
+ padding:18px 8px;
+ border-radius:20px;
+ border:1px solid #7464ac;
+ background:linear-gradient(145deg,#282046dd,#111b38ee);
+ box-shadow:inset 0 1px 0 #ffffff18;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ font-size:16px;
+ font-weight:bold;
+ transition:transform .2s;
+}
+.tile:active{transform:scale(.95)}
+.tile .emoji{
+ font-size:36px;
+ filter:drop-shadow(0 0 10px #ad8cff88);
+}
+.back{
+ border:1px solid #71628e;
+ background:#211b3c;
+ padding:10px 16px;
+ border-radius:12px;
+}
+.panel{
+ background:#19152f;
+ border:1px solid #544779;
+ border-radius:20px;
+ padding:18px;
+ margin:12px 0;
+}
+.philosopher{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+.bust{
+ width:70px;height:85px;
+ border-radius:12px;
+ background:linear-gradient(145deg,#534875,#18152d);
+ display:grid;place-items:center;
+ font-size:40px;
+ flex-shrink:0;
+}
+h3{margin:0;color:#e3d6ff}
+.footer{
+ text-align:center;
+ color:#a39bbd;
+ font-size:12px;
+ margin-top:30px;
+}
+</style>
+</head>
+<body>
+<div id="space"></div>
+
+<main id="home" class="hero">
+<div class="orb">🏛️</div>
+<div class="small">DIGITAL ACADEMY</div>
+<h1>FALSAFA AKADEMIYASI</h1>
+<p>Fikrlar olamiga sayohat boshlang.</p>
+<button class="start" onclick="menu()">🚀 Начать</button>
+<div class="footer">Ustozlar va studentlar uchun</div>
+</main>
+
+<main id="dashboard" class="hidden">
+<div class="banner">
+<div class="small">FALSAFA • ACADEMY</div>
+<h2>🏛 Akademiya</h2>
+<p>Kerakli bo‘limni tanlang.</p>
+</div>
+
+<div class="grid">
+<button class="tile" onclick="section('Ma’ruzalar')">
+<span class="emoji">📚</span>Ma’ruzalar
+</button>
+<button class="tile" onclick="section('Seminarlar')">
+<span class="emoji">📝</span>Seminarlar
+</button>
+<button class="tile" onclick="section('Leksiyalar')">
+<span class="emoji">📖</span>Leksiyalar
+</button>
+<button class="tile" onclick="section('Testlar')">
+<span class="emoji">🧠</span>Testlar
+</button>
+<button class="tile" onclick="section('Faylasuflar')">
+<span class="emoji">🏛️</span>Faylasuflar
+</button>
+<button class="tile" onclick="section('Ustozlar')">
+<span class="emoji">👨‍🏫</span>Ustozlar
+</button>
+<button class="tile" onclick="section('Studentlar')">
+<span class="emoji">🎓</span>Studentlar
+</button>
+<button class="tile" onclick="section('Materiallar')">
+<span class="emoji">📂</span>Materiallar
+</button>
+</div>
+<div class="footer">Falsafa Digital Academy</div>
+</main>
+
+<main id="content" class="hidden">
+<button class="back" onclick="menu()">← Orqaga</button>
+<h1 id="sectionTitle"></h1>
+<div id="sectionBody"></div>
+</main>
+
+<script>
+const space=document.getElementById('space');
+for(let i=0;i<100;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ const size=Math.random()*2.5+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ space.appendChild(s);
+}
+function hideAll(){
+ ['home','dashboard','content'].forEach(id=>
+ document.getElementById(id).classList.add('hidden'));
+}
+function menu(){
+ hideAll();
+ document.getElementById('dashboard').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function section(name){
+ hideAll();
+ document.getElementById('content').classList.remove('hidden');
+ document.getElementById('sectionTitle').textContent=name;
+ const body=document.getElementById('sectionBody');
+ body.innerHTML='';
+ if(name==='Faylasuflar'){
+  const philosophers=[
+   ['Suqrot','Axloq va bilim falsafasi'],
+   ['Platon','G‘oyalar nazariyasi'],
+   ['Aristotel','Mantiq va falsafa'],
+   ['Abu Nasr Forobiy','Sharq falsafasi'],
+   ['Abu Ali ibn Sino','Ilm va falsafa']
+  ];
+  philosophers.forEach(p=>{
+   const card=document.createElement('div');
+   card.className='panel philosopher';
+   card.innerHTML='<div class="bust">🏛️</div>'+
+   '<div><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>';
+   body.appendChild(card);
+  });
+ }else{
+  body.innerHTML='<div class="panel"><h3>📚 '+name+
+  '</h3><p>Bu bo‘limga o‘quv materiallari joylashtiriladi.</p></div>';
+ }
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
